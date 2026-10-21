@@ -97,6 +97,12 @@ works without the plugin that 2.19.0 needed for it. In the connector list,
 Software Cryptography Provider shows **two** registrations after this
 upgrade, the existing v1 and a new v2 - that is intended, keep both.
 
+Several connectors sit in **Waiting for approval** after the upgrade: the
+upgrade registered their new interfaces (that is where the v2 entries come
+from) and new interfaces need an approval. Approve them in the connector
+list; nothing uses the new interfaces until then, the connectors themselves
+keep working.
+
 ## 4. Optional: the PKCS#11 Cryptography Provider
 
 2.20.0 brings a new connector for keys in hardware security modules
@@ -120,7 +126,17 @@ platform automatically. After the installation, register
 http://pkcs11-cryptography-provider.ilm.svc.cluster.local:8080
 ```
 
-in the web interface as a Cryptography Provider, on the **v2** tab. Then
-create a Token against a configured profile and a test key to confirm it is
-operational; `helm test pkcs11-cryptography-provider -n ilm` checks that
+in the web interface as a Cryptography Provider, on the **v2** tab - or over
+the API, which takes the same thing as:
+
+```bash
+curl --cert admin.pem --key admin.key https://ilm.local/api/v2/connectors \
+  -H 'Content-Type: application/json' \
+  -d '{"name": "PKCS11-Cryptography-Provider",
+       "url": "http://pkcs11-cryptography-provider.ilm.svc.cluster.local:8080",
+       "authType": "none", "version": "v2"}'
+```
+
+Then create a Token against a configured profile and a test key to confirm it
+is operational; `helm test pkcs11-cryptography-provider -n ilm` checks that
 every profile reaches its HSM.
