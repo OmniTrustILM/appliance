@@ -183,7 +183,7 @@ deb-src http://deb.debian.org/debian/ ${SUITE}-updates main non-free non-free-fi
 
 deb $CZERTAINLY_DEB_REPOSITORY
 EOF
-wget -qq -O - "$CZERTAINLY_DEB_KEY" | gpg --dearmour > "$TARGET/etc/apt/trusted.gpg.d/deb.czertainly.com.gpg"
+wget -qq -O - "$CZERTAINLY_DEB_KEY" | gpg --dearmour > "$TARGET/etc/apt/trusted.gpg.d/deb.otilm.com.gpg"
 
 echo "/etc/apt/sources.list:"
 cat "$TARGET/etc/apt/sources.list"
