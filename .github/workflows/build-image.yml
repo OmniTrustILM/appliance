@@ -5,7 +5,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned on purpose: the VirtualBox repository suite (noble) and package
+    # (virtualbox-7.0) installed below exist for this release only.  With
+    # ubuntu-latest the build broke as soon as it became 26.04, where
+    # virtualbox-7.0 is not installable.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
