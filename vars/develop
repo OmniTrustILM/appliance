@@ -1,5 +1,5 @@
-APPLIANCE_VERSION="2.19.0"
+APPLIANCE_VERSION="2.20.0"
 APPLIANCE_DEVELOP_VERSION=1
-CZERTAINLY_DEB_REPOSITORY="http://deb.czertainly.com/ develop main"
-CZERTAINLY_DEB_KEY="http://deb.czertainly.com/deb.czertainly.com.gpg"
+CZERTAINLY_DEB_REPOSITORY="http://deb.otilm.com/ develop main"
+CZERTAINLY_DEB_KEY="https://deb.otilm.com/deb.otilm.com.gpg"
 WDIR=tmp

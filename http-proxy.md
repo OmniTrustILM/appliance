@@ -26,7 +26,7 @@ acl hostonlynet src 192.168.56.0/24
 # Debian package system - needed for system updates
 acl debian_packages dstdomain deb.debian.org security.debian.org
 # 3Key Resources - debian package + oci helm charts
-acl 3key_resources dstdomain deb.czertainly.com harbor.3key.company
+acl 3key_resources dstdomain deb.otilm.com harbor.3key.company
 # Resources for helm package + helm diff plugin
 #   https://github.com/OmniTrustILM/ansible-role-helm/blob/develop/tasks/helm.yml#L28
 #   https://github.com/OmniTrustILM/ansible-role-helm/blob/develop/tasks/helm_diff.yml#L13
